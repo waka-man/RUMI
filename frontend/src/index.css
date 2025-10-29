@@ -1,0 +1,145 @@
+:root {
+  /* Monospace typography */
+  font-family: 'Courier New', Courier, 'Lucida Console', Monaco, monospace;
+  line-height: 1.8;
+  font-weight: 400;
+  font-size: 16px;
+
+  /* Light mode - Minimal color palette */
+  --color-bg: #fafafa;
+  --color-fg: #1a1a1a;
+  --color-border: #d0d0d0;
+  --color-accent: #0066cc;
+  --color-muted: #666666;
+  --color-success: #4caf50;
+  --color-error: #f44336;
+  --color-warning: #ff9800;
+  --color-danger: #f44336;
+  
+  /* Background variants */
+  --color-bg-light: rgba(0, 0, 0, 0.02);
+  --color-bg-medium: rgba(0, 0, 0, 0.05);
+  --color-success-bg: rgba(76, 175, 80, 0.05);
+  --color-danger-bg: rgba(244, 67, 54, 0.05);
+
+  color: var(--color-fg);
+  background-color: var(--color-bg);
+
+  /* Disable font smoothing for crisp monospace */
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Dark mode */
+[data-theme="dark"] {
+  --color-bg: #1a1a1a;
+  --color-fg: #e0e0e0;
+  --color-border: #404040;
+  --color-accent: #66b3ff;
+  --color-muted: #999999;
+  --color-success: #66bb6a;
+  --color-error: #ef5350;
+  --color-warning: #ffa726;
+  --color-danger: #ef5350;
+  
+  /* Background variants */
+  --color-bg-light: rgba(255, 255, 255, 0.05);
+  --color-bg-medium: rgba(255, 255, 255, 0.08);
+  --color-success-bg: rgba(102, 187, 106, 0.1);
+  --color-danger-bg: rgba(239, 83, 80, 0.1);
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Smooth transitions for theme switching */
+body,
+body * {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Disable transitions for buttons to keep them snappy */
+button,
+a,
+.btn {
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+a:hover {
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.4;
+  margin: 0;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  box-sizing: border-box;
+}
+
+button {
+  border: 2px solid var(--color-fg);
+  padding: 0.5rem 1rem;
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  cursor: pointer;
+  transition: none;
+  vertical-align: middle;
+  display: inline-block;
+}
+
+button:hover:not(:disabled) {
+  background-color: var(--color-fg);
+  color: var(--color-bg);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input, select, textarea {
+  border: 2px solid var(--color-border);
+  padding: 0.5rem;
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--color-fg);
+}

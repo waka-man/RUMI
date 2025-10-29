@@ -1,0 +1,88 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:16-alpine
+    container_name: rumi-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-rumi_db}
+      POSTGRES_USER: ${POSTGRES_USER:-rumi}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-rumi_password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5435:5432"
+    networks:
+      - rumi-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-rumi}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Flask Backend API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: rumi-backend
+    restart: unless-stopped
+    environment:
+      FLASK_ENV: ${FLASK_ENV:-development}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-rumi}:${POSTGRES_PASSWORD:-rumi_password}@db:5432/${POSTGRES_DB:-rumi_db}
+      SECRET_KEY: ${SECRET_KEY:-dev-secret-key-please-change-in-production}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev-jwt-secret-please-change-in-production}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5174,http://localhost:8080}
+      PORT: 5001
+      DEBUG: ${DEBUG:-True}
+    ports:
+      - "5001:5001"
+    volumes:
+      - ./backend:/app
+      - backend_logs:/app/logs
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - rumi-network
+    command: >
+      sh -c "
+        echo 'Waiting for database to be ready...' &&
+        python -c 'import time; time.sleep(5)' &&
+        echo 'Running database migrations...' &&
+        cd migrations && alembic upgrade head && cd .. &&
+        echo 'Starting Flask application...' &&
+        python run.py
+      "
+
+  # React Frontend (Development with Vite HMR)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+      target: development
+    container_name: rumi-frontend
+    restart: unless-stopped
+    environment:
+      VITE_API_URL: ${VITE_API_URL:-http://localhost:5001/api}
+    ports:
+      - "5174:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+    networks:
+      - rumi-network
+    stdin_open: true
+    tty: true
+
+networks:
+  rumi-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  backend_logs:

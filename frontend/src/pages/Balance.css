@@ -1,0 +1,175 @@
+.balance-page {
+  max-width: 100%;
+}
+
+.balances-list,
+.settlements-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+/* ============================================
+   BALANCE ITEMS
+   ============================================ */
+
+.balance-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border: 2px solid;
+}
+
+.balance-item.positive {
+  border-color: var(--color-success);
+}
+
+.balance-item.negative {
+  border-color: var(--color-error);
+}
+
+.balance-item.neutral {
+  border-color: var(--color-border);
+}
+
+.balance-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.user-name {
+  font-weight: 700;
+  font-size: 1.125rem;
+  text-transform: uppercase;
+}
+
+.balance-description {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.balance-amount {
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-family: 'Courier New', Courier, monospace;
+  white-space: nowrap;
+}
+
+.balance-item.positive .balance-amount {
+  color: var(--color-success);
+}
+
+.balance-item.positive .balance-amount::before {
+  content: '+';
+}
+
+.balance-item.negative .balance-amount {
+  color: var(--color-error);
+}
+
+.balance-item.negative .balance-amount::before {
+  content: '-';
+}
+
+.balance-item.neutral .balance-amount {
+  color: var(--color-muted);
+}
+
+/* ============================================
+   SETTLEMENT ITEMS
+   ============================================ */
+
+.settlement-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.5rem;
+  border: 2px solid var(--color-fg);
+}
+
+.settlement-flow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.from-user,
+.to-user {
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.arrow {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.arrow::before {
+  content: '→';
+}
+
+.settlement-amount {
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-family: 'Courier New', Courier, monospace;
+  white-space: nowrap;
+}
+
+.settlement-amount::before {
+  content: 'R₣';
+}
+
+.settlement-note {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border: 2px solid var(--color-border);
+}
+
+.settlement-note::before {
+  content: '[NOTE] ';
+  font-weight: 700;
+  display: block;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.875rem;
+}
+
+.settlement-note p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+  .balance-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .balance-amount {
+    align-self: flex-end;
+  }
+
+  .settlement-item {
+    grid-template-columns: 1fr;
+  }
+
+  .settlement-flow {
+    flex-wrap: wrap;
+  }
+
+  .settlement-amount {
+    width: 100%;
+    text-align: right;
+  }
+}

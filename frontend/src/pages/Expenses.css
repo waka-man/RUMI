@@ -1,0 +1,563 @@
+.expenses-page {
+  max-width: 100%;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--color-fg);
+  gap: 1rem;
+}
+
+/* ============================================
+   FILTERS
+   ============================================ */
+
+.controls-row {
+  margin-bottom: 1.5rem;
+}
+
+.results-summary {
+  font-size: 0.875rem;
+  color: #666;
+  margin-bottom: 1rem;
+  padding-left: 0.5rem;
+  font-weight: 500;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  border: 2px solid var(--color-border);
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.filter-group label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.filter-group select {
+  padding: 0.5rem;
+  border: 2px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: inherit;
+}
+
+.filter-group select:focus {
+  outline: none;
+  border-color: var(--color-fg);
+}
+
+/* ============================================
+   EXPENSES LIST
+   ============================================ */
+
+.expenses-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.expense-card {
+  border: 2px solid var(--color-border);
+  padding: 0;
+  background: var(--color-bg);
+  transition: border-color 0.2s;
+}
+
+.expense-card:hover {
+  border-color: var(--color-fg);
+}
+
+.expense-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  padding: 2rem;
+  background: var(--color-bg-light);
+  border-bottom: 2px solid var(--color-border);
+}
+
+.expense-main-info {
+  min-width: 0;
+}
+
+.expense-main-info h3 {
+  margin: 0 0 0.75rem 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-family: 'Courier New', Courier, monospace;
+  letter-spacing: -0.02em;
+  word-wrap: break-word;
+}
+
+.expense-description {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.expense-amount {
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-family: 'Courier New', Courier, monospace;
+  white-space: nowrap;
+  color: var(--color-fg);
+  line-height: 1;
+  align-self: center;
+}
+
+.expense-amount::before {
+  content: 'R₣';
+  font-size: 1.5rem;
+  vertical-align: super;
+  margin-right: 0.25rem;
+}
+
+/* ============================================
+   EXPENSE DETAILS
+   ============================================ */
+
+.expense-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.5rem;
+  padding: 1.5rem 2rem;
+  background: var(--color-bg);
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.detail-item .label {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.detail-item .value {
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* ============================================
+   APPROVALS
+   ============================================ */
+
+.expense-approvals {
+  padding: 1.5rem 2rem;
+  border-top: 2px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.approval-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  gap: 1rem;
+}
+
+.approval-header .label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-muted);
+}
+
+.status-badge {
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 2px solid;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.status-badge.approved {
+  border-color: var(--color-success);
+  background: var(--color-success);
+  color: var(--color-bg);
+}
+
+.status-badge.approved::before {
+  content: '✓ ';
+  font-weight: 900;
+  font-size: 1rem;
+}
+
+.status-badge.pending {
+  border-color: var(--color-warning);
+  color: var(--color-warning);
+  background: transparent;
+}
+
+.status-badge.pending::before {
+  content: '○ ';
+  font-size: 1rem;
+}
+
+.status-badge.pending_deletion {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+  background: transparent;
+}
+
+.status-badge.pending_deletion::before {
+  content: '⚠ ';
+  font-size: 1rem;
+}
+
+.approval-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.75rem;
+}
+
+.approval-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  cursor: default;
+  user-select: none;
+  border: 2px solid var(--color-border);
+  background: var(--color-bg);
+  transition: background 0.2s;
+}
+
+.approval-checkbox:has(input:checked) {
+  background: var(--color-success-bg);
+  border-color: var(--color-success);
+}
+
+.approval-checkbox input[type="checkbox"] {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--color-border);
+  background: var(--color-bg);
+  cursor: default;
+  flex-shrink: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.approval-checkbox input[type="checkbox"]:checked {
+  background: var(--color-success);
+  border-color: var(--color-success);
+}
+
+.approval-checkbox input[type="checkbox"]:checked::before {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--color-bg);
+  font-weight: 900;
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+.approval-checkbox .checkbox-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.approval-checkbox input[type="checkbox"]:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+/* ============================================
+   DELETION APPROVALS
+   ============================================ */
+
+.deletion-approvals {
+  background: var(--color-danger-bg);
+  padding: 1.5rem 2rem;
+  border-top: 2px solid var(--color-danger);
+  border-bottom: 2px solid var(--color-danger);
+}
+
+.deletion-approvals .approval-header .label {
+  color: var(--color-danger);
+  font-size: 0.875rem;
+}
+
+.deletion-approvals .approval-checkbox {
+  border-color: var(--color-danger);
+}
+
+.deletion-approvals .approval-checkbox:has(input:checked) {
+  background: var(--color-danger-bg);
+  border-color: var(--color-danger);
+}
+
+.deletion-approvals .approval-checkbox input[type="checkbox"]:checked {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+/* ============================================
+   CHANGE & DELETION REASONS
+   ============================================ */
+
+.expense-change-reason,
+.expense-deletion-reason {
+  padding: 1.5rem 2rem;
+  border-top: 2px solid var(--color-border);
+  background: var(--color-bg-light);
+}
+
+.expense-deletion-reason {
+  border-top-color: var(--color-danger);
+  background: var(--color-danger-bg);
+}
+
+.change-reason-header,
+.deletion-reason-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.change-reason-header .label,
+.deletion-reason-header .label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-muted);
+}
+
+.expense-deletion-reason .deletion-reason-header .label {
+  color: var(--color-danger);
+}
+
+.change-reason-header .timestamp {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+.reason-text {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-fg);
+  font-style: italic;
+  padding: 0.75rem;
+  border-left: 3px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.expense-deletion-reason .reason-text {
+  border-left-color: var(--color-danger);
+}
+
+/* ============================================
+   ACTIONS
+   ============================================ */
+
+.expense-actions {
+  padding: 1.5rem 2rem;
+  border-top: 2px solid var(--color-border);
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+  background: var(--color-bg-light);
+}
+
+.delete-confirmation {
+  width: 100%;
+  padding: 1.5rem;
+  border: 2px solid var(--color-danger);
+  background: var(--color-danger-bg);
+  margin-top: 1rem;
+}
+
+.delete-confirmation .form-group {
+  margin-bottom: 1.25rem;
+}
+
+.delete-confirmation label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-danger);
+}
+
+.delete-confirmation .char-count {
+  font-size: 0.7rem;
+  color: var(--color-muted);
+  font-weight: 400;
+  text-transform: none;
+}
+
+.delete-confirmation textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid var(--color-danger);
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: inherit;
+  font-size: 0.875rem;
+  resize: vertical;
+  min-height: 80px;
+  line-height: 1.5;
+}
+
+.delete-confirmation textarea:focus {
+  outline: none;
+  border-color: var(--color-danger);
+  box-shadow: 0 0 0 2px var(--color-danger-bg);
+}
+
+.confirmation-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filters {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+
+  .expense-card {
+    border-width: 2px;
+  }
+
+  .expense-header {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+
+  .expense-main-info h3 {
+    font-size: 1.5rem;
+  }
+
+  .expense-amount {
+    font-size: 2rem;
+    align-self: flex-start;
+  }
+
+  .expense-amount::before {
+    font-size: 1.25rem;
+  }
+
+  .expense-details {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+  }
+
+  .expense-approvals,
+  .expense-change-reason,
+  .expense-deletion-reason,
+  .expense-actions {
+    padding: 1.5rem;
+  }
+
+  .approval-list {
+    grid-template-columns: 1fr;
+  }
+
+  .expense-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .delete-confirmation {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .expense-header {
+    padding: 1rem;
+  }
+
+  .expense-main-info h3 {
+    font-size: 1.25rem;
+  }
+
+  .expense-amount {
+    font-size: 1.75rem;
+  }
+
+  .expense-amount::before {
+    font-size: 1rem;
+  }
+
+  .expense-details,
+  .expense-approvals,
+  .expense-change-reason,
+  .expense-deletion-reason,
+  .expense-actions {
+    padding: 1rem;
+  }
+
+  .detail-item .value {
+    font-size: 0.875rem;
+  }
+
+  .status-badge {
+    font-size: 0.7rem;
+    padding: 0.4rem 0.75rem;
+  }
+}

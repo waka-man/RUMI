@@ -1,0 +1,98 @@
+.expense-sort-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.sort-label {
+  font-weight: 500;
+  color: #333;
+  font-size: 0.875rem;
+}
+
+.sort-controls-wrapper {
+  display: flex;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.sort-select {
+  padding: 0.625rem 2.5rem 0.625rem 1rem;
+  font-size: 0.875rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M1 1l5 5 5-5' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+}
+
+.sort-select:hover {
+  border-color: #007bff;
+}
+
+.sort-select:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.sort-order-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.sort-order-btn:hover {
+  border-color: #007bff;
+  background: #f8f9fa;
+}
+
+.sort-order-btn svg {
+  color: #007bff;
+}
+
+.order-text {
+  color: #666;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .expense-sort-controls {
+    flex-wrap: wrap;
+  }
+
+  .sort-label {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+
+  .sort-controls-wrapper {
+    width: 100%;
+  }
+
+  .sort-select {
+    flex: 1;
+  }
+
+  .sort-order-btn .order-text {
+    display: none;
+  }
+
+  .sort-order-btn {
+    padding: 0.625rem;
+  }
+}

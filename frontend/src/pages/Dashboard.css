@@ -1,0 +1,375 @@
+.dashboard-page {
+  max-width: 100%;
+}
+
+.welcome-header {
+  margin-bottom: 3rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--color-fg);
+}
+
+.welcome-text {
+  font-size: 1.125rem;
+  color: var(--color-muted);
+  margin: 0.5rem 0 0 0;
+}
+
+.welcome-text::before {
+  content: '> ';
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+/* ============================================
+   BALANCE SUMMARY
+   ============================================ */
+
+.balance-summary {
+  border: 2px solid var(--color-fg);
+  padding: 2rem;
+}
+
+.balance-summary h2 {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.balance-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  margin: 1.5rem 0;
+}
+
+.balance-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.balance-item .label {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.balance-item .amount {
+  font-size: 2rem;
+  font-weight: 700;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.balance-item.positive .amount {
+  color: var(--color-success);
+}
+
+.balance-item.positive .amount::before {
+  content: '+';
+}
+
+.balance-item.negative .amount {
+  color: var(--color-error);
+}
+
+.balance-item.negative .amount::before {
+  content: '-';
+}
+
+.balance-item.neutral .amount {
+  color: var(--color-muted);
+}
+
+/* ============================================
+   INFO CARDS
+   ============================================ */
+
+.info-card {
+  border: 2px solid var(--color-border);
+  padding: 2rem;
+  text-align: center;
+}
+
+.info-card h2 {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.info-number {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+  margin: 1rem 0;
+}
+
+.info-label {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  text-transform: lowercase;
+}
+
+.info-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ============================================
+   RECENT EXPENSES
+   ============================================ */
+
+.recent-expenses {
+  border: 2px solid var(--color-border);
+  padding: 2rem;
+}
+
+.recent-expenses h2 {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.expense-list {
+  margin: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.expense-item {
+  padding: 1.25rem;
+  border: 2px solid var(--color-border);
+  border-bottom: none;
+  background: var(--color-bg);
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.expense-item:first-child {
+  border-top: 2px solid var(--color-border);
+}
+
+.expense-item:last-child {
+  border-bottom: 2px solid var(--color-border);
+}
+
+.expense-item:hover {
+  background: var(--color-bg-light);
+}
+
+.expense-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.expense-item-main {
+  display: flex;
+  gap: 1rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.status-indicator {
+  font-size: 1.25rem;
+  line-height: 1;
+  flex-shrink: 0;
+  width: 1.5rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.status-indicator.approved {
+  color: var(--color-success);
+}
+
+.status-indicator.pending {
+  color: var(--color-warning);
+}
+
+.status-indicator.pending_deletion {
+  color: var(--color-error);
+}
+
+.expense-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.expense-item-name {
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  word-wrap: break-word;
+}
+
+.expense-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  align-items: center;
+}
+
+.meta-item {
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.meta-label {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.meta-divider {
+  color: var(--color-border);
+  user-select: none;
+}
+
+.expense-item-amount {
+  font-weight: 700;
+  font-size: 1.5rem;
+  font-family: 'Courier New', Courier, monospace;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   HOUSEHOLDS LIST
+   ============================================ */
+
+.households-card {
+  border: 2px solid var(--color-border);
+  padding: 2rem;
+}
+
+.households-card h2 {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.household-list {
+  margin: 1.5rem 0;
+}
+
+.household-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.household-item:last-child {
+  border-bottom: none;
+}
+
+.household-item-name {
+  font-weight: 700;
+}
+
+.member-count {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.member-count::before {
+  content: '(';
+}
+
+.member-count::after {
+  content: ')';
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--color-muted);
+  padding: 2rem 1rem;
+  font-style: italic;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+  .dashboard-grid {
+    gap: 1.5rem;
+  }
+
+  .balance-summary,
+  .info-card,
+  .recent-expenses,
+  .households-card {
+    padding: 1.5rem;
+  }
+
+  .balance-details {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .expense-item {
+    padding: 1rem;
+  }
+
+  .expense-item-header {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .expense-item-amount {
+    font-size: 1.25rem;
+    align-self: flex-end;
+  }
+
+  .expense-item-meta {
+    font-size: 0.7rem;
+  }
+
+  .info-number {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .expense-item-main {
+    gap: 0.75rem;
+  }
+
+  .expense-item-name {
+    font-size: 0.875rem;
+  }
+
+  .expense-item-amount {
+    font-size: 1rem;
+  }
+
+  .status-indicator {
+    font-size: 1rem;
+    width: 1.25rem;
+  }
+
+  .meta-item {
+    font-size: 0.65rem;
+  }
+}

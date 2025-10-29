@@ -1,0 +1,231 @@
+.households-page {
+  max-width: 100%;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--color-fg);
+  gap: 1rem;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+/* ============================================
+   FORM CARD
+   ============================================ */
+
+.form-card {
+  border: 2px solid var(--color-fg);
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.form-card h3 {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+  align-items: flex-end;
+}
+
+/* ============================================
+   HOUSEHOLDS GRID
+   ============================================ */
+
+.households-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.household-card {
+  border: 2px solid var(--color-border);
+  padding: 2rem;
+  position: relative;
+  width: 100%;
+}
+
+.household-card.selected {
+  border-color: var(--color-fg);
+  border-width: 3px;
+}
+
+.household-card.selected::before {
+  content: '[ACTIVE]';
+  position: absolute;
+  top: -12px;
+  left: 1rem;
+  background: var(--color-bg);
+  padding: 0 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.household-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.household-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* ============================================
+   INVITE CODE
+   ============================================ */
+
+.household-invite {
+  margin-bottom: 1.5rem;
+}
+
+.household-invite label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.invite-code-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+.invite-code {
+  flex: 1;
+  background: var(--color-bg);
+  padding: 0.5rem 0.75rem;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 1rem;
+  border: 2px solid var(--color-border);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.btn-sm {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+/* ============================================
+   MEMBERS SECTION
+   ============================================ */
+
+.members-section {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.members-section h4 {
+  margin: 0 0 1rem 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.members-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.member-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+}
+
+.member-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.member-name {
+  font-weight: 700;
+}
+
+.member-email {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+/* ============================================
+   ACTIONS
+   ============================================ */
+
+.household-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .header-actions {
+    flex-direction: column;
+  }
+
+  .households-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-card,
+  .household-card {
+    padding: 1.5rem;
+  }
+
+  .member-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .household-actions {
+    flex-direction: column;
+  }
+}
