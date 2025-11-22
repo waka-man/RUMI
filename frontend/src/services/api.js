@@ -113,9 +113,40 @@ export const expenseAPI = {
 
 // Settlement API
 export const settlementAPI = {
-  calculateBalances: (householdId) => api.get('/settlements/balances', { params: { household_id: householdId } }),
-  getSettlements: (householdId) => api.get('/settlements/', { params: { household_id: householdId } }),
+  // Calculate balances with optional period filtering
+  calculateBalances: (householdId, params = {}) => 
+    api.get('/settlements/balances', { 
+      params: { household_id: householdId, ...params } 
+    }),
+  
+  // Create new settlement
   create: (data) => api.post('/settlements/', data),
+  
+  // Mark settlement as paid (by payer)
+  markPaid: (settlementId, data) => 
+    api.put(`/settlements/${settlementId}/mark-paid`, data),
+  
+  // Confirm receipt (by receiver)
+  confirmReceipt: (settlementId, data) => 
+    api.put(`/settlements/${settlementId}/confirm`, data),
+  
+  // Cancel settlement
+  cancel: (settlementId, data) => 
+    api.put(`/settlements/${settlementId}/cancel`, data),
+  
+  // Get settlement history with filters
+  getHistory: (householdId, params = {}) => 
+    api.get('/settlements/history', { 
+      params: { household_id: householdId, ...params } 
+    }),
+  
+  // Get comments for a settlement
+  getComments: (settlementId) => 
+    api.get(`/settlements/${settlementId}/comments`),
+  
+  // Add comment to settlement
+  addComment: (settlementId, data) => 
+    api.post(`/settlements/${settlementId}/comments`, data),
 };
 
 export default api;

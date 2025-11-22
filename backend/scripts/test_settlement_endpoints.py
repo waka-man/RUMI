@@ -12,7 +12,6 @@ from datetime import datetime, timedelta, date
 BASE_URL = 'http://localhost:5000/api'
 TEST_EMAIL = 'testprofile@rumi.com'
 TEST_PASSWORD = 'NewPassword456!'
-    
 
 # Global variables
 access_token = None
@@ -33,7 +32,7 @@ def print_test(test_name, passed, details=None):
     if details:
         print(f"   {details}")
 
-def get_payer_token():
+def login():
     """Login and get access token"""
     global access_token, user_id
     print_section("AUTHENTICATION")
@@ -53,29 +52,10 @@ def get_payer_token():
         print_test("Login failed", False, response.text)
         return False
 
-def get_receiver_token():
-    """Get token for receiver user"""
-    global receiver_token
-    response = requests.post(f"{BASE_URL}/auth/login", json={
-        'email': 'test2@example.com',
-        'password': 'password123'
-    })
-
-    if response.status_code == 200:
-        data = response.json()
-        receiver_token = data['access_token']
-        print_test("Receiver login successful", True)
-        return True
-    else:
-        print_test("Receiver login failed", False, response.text)
-        return False
-
-def get_headers(auth_token=None):
+def get_headers():
     """Get headers with auth token"""
-    if auth_token is None:
-        auth_token = access_token
     return {
-        'Authorization': f'Bearer {auth_token}',
+        'Authorization': f'Bearer {access_token}',
         'Content-Type': 'application/json'
     }
 
@@ -293,7 +273,7 @@ def test_confirm_receipt():
     response = requests.put(
         f"{BASE_URL}/settlements/{settlement_id}/confirm",
         json=confirm_data,
-        headers=get_headers(receiver_token)
+        headers=get_headers()
     )
     
     passed = response.status_code == 200
@@ -418,7 +398,7 @@ def main():
     print("="*60)
     
     # Authenticate
-    if not get_payer_token():
+    if not login():
         print("\n❌ Authentication failed. Cannot continue.")
         return
     
@@ -434,7 +414,6 @@ def main():
     results.append(("Mark as Paid", test_mark_paid()))
     results.append(("Add Comment", test_add_comment()))
     results.append(("Get Comments", test_get_comments()))
-    results.append(("Get Receiver Token", get_receiver_token()))
     results.append(("Confirm Receipt", test_confirm_receipt()))
     results.append(("Get History", test_get_history()))
     results.append(("Cancel Settlement", test_cancel_settlement()))

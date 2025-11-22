@@ -45,6 +45,9 @@ const Layout = () => {
           <NavLink to="/balance" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
             BALANCE
           </NavLink>
+          <NavLink to="/settlements" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
+            SETTLEMENTS
+          </NavLink>
           <NavLink to="/households" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
             HOUSEHOLDS
           </NavLink>

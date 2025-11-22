@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
 import { useHouseholdStore } from '../store/householdStore';
 import { useExpenseStore } from '../store/expenseStore';
+import useSettlementStore from '../store/settlementStore';
 import { settlementAPI } from '../services/api';
 import './Dashboard.css';
 
@@ -10,6 +11,7 @@ function Dashboard() {
   const user = useAuthStore((state) => state.user);
   const { households, fetchHouseholds } = useHouseholdStore();
   const { expenses, fetchExpenses } = useExpenseStore();
+  const { fetchPendingSettlements, pendingSettlements } = useSettlementStore();
   const [balances, setBalances] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -51,6 +53,11 @@ function Dashboard() {
         });
         
         setBalances(allBalances);
+
+        // Fetch pending settlements for all households
+        householdsData.forEach(household => {
+          fetchPendingSettlements(household.id);
+        });
       }
       
       setDataLoaded(true);
@@ -83,6 +90,17 @@ function Dashboard() {
   const totalOwedToYou = userBalances.reduce((sum, balance) => {
     return balance.amount > 0 ? sum + balance.amount : sum;
   }, 0);
+
+  // Get user's pending settlements (where they need to take action)
+  const userPendingSettlements = pendingSettlements.filter(settlement => 
+    settlement.from_user === user?.id || settlement.to_user === user?.id
+  );
+
+  const settlementsRequiringAction = userPendingSettlements.filter(settlement => {
+    if (settlement.status === 'pending' && settlement.from_user === user?.id) return true;
+    if (settlement.status === 'confirmed' && settlement.to_user === user?.id) return true;
+    return false;
+  });
 
   if (loading) {
     return (
@@ -139,6 +157,20 @@ function Dashboard() {
           {pendingApprovals.length > 0 && (
             <div className="info-actions">
               <Link to="/expenses" className="btn btn-primary">REVIEW EXPENSES</Link>
+            </div>
+          )}
+        </div>
+
+        {/* Pending Settlements */}
+        <div className="info-card">
+          <h2>PENDING SETTLEMENTS</h2>
+          <div className="info-number">{settlementsRequiringAction.length}</div>
+          <div className="info-label">
+            {settlementsRequiringAction.length === 1 ? 'settlement needs action' : 'settlements need action'}
+          </div>
+          {settlementsRequiringAction.length > 0 && (
+            <div className="info-actions">
+              <Link to="/settlements" className="btn btn-primary">VIEW SETTLEMENTS</Link>
             </div>
           )}
         </div>
