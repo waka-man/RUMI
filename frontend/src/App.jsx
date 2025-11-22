@@ -11,6 +11,7 @@ import AddExpense from './pages/AddExpense';
 import EditExpense from './pages/EditExpense';
 import Households from './pages/Households';
 import Balance from './pages/Balance';
+import Settlements from './pages/Settlements';
 
 // Settings Pages
 import SettingsLayout from './pages/SettingsLayout';
@@ -69,6 +70,7 @@ function App() {
           <Route path="expenses/edit/:id" element={<EditExpense />} />
           <Route path="households" element={<Households />} />
           <Route path="balance" element={<Balance />} />
+          <Route path="settlements" element={<Settlements />} />
           
           {/* Settings Routes */}
           <Route path="settings" element={<SettingsLayout />}>

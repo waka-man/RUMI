@@ -84,7 +84,7 @@
 
 .settlement-item {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr auto auto;
   gap: 1.5rem;
   align-items: center;
   padding: 1.5rem;
@@ -122,6 +122,32 @@
 
 .settlement-amount::before {
   content: 'R₣';
+}
+
+.btn-create-settlement {
+  padding: 0.75rem 1.5rem;
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+  border: 2px solid var(--color-fg);
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn-create-settlement:hover {
+  background-color: var(--color-fg);
+  color: var(--color-bg);
+  transform: translateY(-2px);
+  box-shadow: 4px 4px 0 var(--color-fg);
+}
+
+.btn-create-settlement:active {
+  transform: translateY(0);
+  box-shadow: none;
 }
 
 .settlement-note {

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useHouseholdStore } from '../store/householdStore';
 import { settlementAPI } from '../services/api';
+import CreateSettlementModal from '../components/CreateSettlementModal';
 import './Balance.css';
 
 function Balance() {
@@ -11,6 +12,8 @@ function Balance() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [dataLoaded, setDataLoaded] = useState(false);
+  const [showCreateModal, setShowCreateModal] = useState(false);
+  const [selectedBalance, setSelectedBalance] = useState(null);
 
   useEffect(() => {
     if (!dataLoaded) {
@@ -69,6 +72,11 @@ function Balance() {
     if (amount > 0) return 'positive';
     if (amount < 0) return 'negative';
     return 'neutral';
+  };
+
+  const handleCreateSettlement = (settlement) => {
+    setSelectedBalance(settlement);
+    setShowCreateModal(true);
   };
 
   return (
@@ -151,6 +159,12 @@ function Balance() {
                     <div className="settlement-amount">
                       {parseFloat(settlement.amount).toFixed(2)}
                     </div>
+                    <button
+                      className="btn-create-settlement"
+                      onClick={() => handleCreateSettlement(settlement)}
+                    >
+                      Create Settlement
+                    </button>
                   </div>
                 ))}
               </div>
@@ -171,6 +185,18 @@ function Balance() {
         <div className="empty-state">
           Please select a household to view balances and settlements.
         </div>
+      )}
+
+      {/* Create Settlement Modal */}
+      {showCreateModal && selectedBalance && (
+        <CreateSettlementModal
+          balance={selectedBalance}
+          onClose={() => {
+            setShowCreateModal(false);
+            setSelectedBalance(null);
+            loadBalanceData(); // Reload data after creating settlement
+          }}
+        />
       )}
     </div>
   );
